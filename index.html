@@ -1,1 +1,76 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to Text Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src='https://unpkg.com/tesseract.js@4.1.1/dist/tesseract.min.js'></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📷 Image to Text Converter</h1>
+            <p>Extract text from images with support for multiple languages</p>
+        </header>
+ 
+        <main>
+            <section class="upload-section">
+                <div class="language-selector">
+                    <label for="language">Select Language:</label>
+                    <select id="language">
+                        <option value="eng">English</option>
+                        <option value="hin">Hindi</option>
+                        <option value="asm">Assamese</option>
+                        <option value="ben">Bangla</option>
+                    </select>
+                </div>
+ 
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <span class="upload-icon">📤</span>
+                        <p class="upload-text">Drag & drop an image here</p>
+                        <p class="upload-subtext">or click to browse</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                </div>
+ 
+                <div class="image-preview" id="imagePreview" hidden>
+                    <img id="previewImg" alt="Preview">
+                    <button class="remove-btn" id="removeBtn">×</button>
+                </div>
+ 
+                <button class="convert-btn" id="convertBtn" disabled>
+                    Extract Text
+                </button>
+            </section>
+ 
+            <section class="progress-section" id="progressSection" hidden>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Initializing...</p>
+            </section>
+ 
+            <section class="result-section" id="resultSection" hidden>
+                <div class="result-header">
+                    <h2>Extracted Text</h2>
+                    <button class="copy-btn" id="copyBtn">
+                        <span class="copy-icon">📋</span>
+                        Copy to Clipboard
+                    </button>
+                </div>
+                <textarea id="resultText" readonly placeholder="Extracted text will appear here..."></textarea>
+            </section>
+        </main>
+ 
+        <footer>
+            <p>Powered by <a href="https://tesseract.projectnaptha.com/" target="_blank">Tesseract.js</a></p>
+        </footer>
+    </div>
+ 
+    <div class="toast" id="toast"></div>
+ 
+    <script src="script.js"></script>
+</body>
+</html>
